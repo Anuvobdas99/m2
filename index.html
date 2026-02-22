@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=440, initial-scale=1.0">
+<title>City Property Tax</title>
+
+<style>
+body{
+    margin:0;
+    background:#f2f4f8;
+    font-family: Arial, Helvetica, sans-serif;
+    display:flex;
+    justify-content:center;
+}
+
+.app-container{
+    width:440px;
+    min-height:100vh;
+    background:#f2f4f8;
+}
+
+/* Header */
+.header{
+    background:#1f3c88;
+    padding:20px;
+    color:white;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.back-btn{
+    cursor:pointer;
+    font-size:18px;
+}
+
+.header h2{
+    margin:0;
+    font-weight:500;
+}
+
+/* Form Card */
+.form-container{
+    padding:20px;
+}
+
+.form-card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    font-size:13px;
+    margin-bottom:6px;
+    color:#555;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ddd;
+    outline:none;
+}
+
+.amount-box{
+    background:#f0f4ff;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.amount-box span{
+    font-size:22px;
+    font-weight:bold;
+    color:#1f3c88;
+}
+
+.pay-btn{
+    width:100%;
+    padding:12px;
+    background:#1f3c88;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.pay-btn:hover{
+    background:#162f6b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="back-btn" onclick="goBack()">←</div>
+        <h2>City Property Tax</h2>
+    </div>
+
+    <!-- Form -->
+    <div class="form-container">
+        <div class="form-card">
+
+            <div class="form-group">
+                <label>Property ID</label>
+                <input type="text" id="propertyId" placeholder="Enter Property ID">
+            </div>
+
+            <div class="form-group">
+                <label>Owner Name</label>
+                <input type="text" placeholder="Enter Owner Name">
+            </div>
+
+            <div class="form-group">
+                <label>Financial Year</label>
+                <select>
+                    <option>2025 - 2026</option>
+                    <option>2024 - 2025</option>
+                    <option>2023 - 2024</option>
+                </select>
+            </div>
+
+            <div class="amount-box">
+                Payable Amount<br>
+                <span id="amount">₹ 0</span>
+            </div>
+
+            <button class="pay-btn" onclick="calculateAmount()">Check & Pay</button>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+function goBack(){
+    window.history.back();
+}
+
+function calculateAmount(){
+    let propertyId = document.getElementById("propertyId").value;
+    let amountBox = document.getElementById("amount");
+
+    if(propertyId.trim() === ""){
+        alert("Please enter Property ID");
+        return;
+    }
+
+    // Demo random amount
+    let amount = Math.floor(Math.random() * 5000) + 1000;
+    amountBox.innerText = "₹ " + amount;
+
+    alert("Amount fetched successfully!");
+}
+</script>
+
+</body>
+</html>
